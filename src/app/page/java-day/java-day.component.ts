@@ -64,7 +64,7 @@ export class JavaDayComponent {
     },
     {
       q: 'Qual a diferença entre os dois ingressos?',
-      a: 'Os dois dão acesso a todas as palestras e ao networking. O ingresso de R$ 50 também inclui a camisa oficial do Java Day Amazonas 2027.',
+      a: 'O ingresso custa R$ 25 e o ingresso com camisa, R$ 50. Os dois dão acesso a todas as palestras e ao networking; o de R$ 50 também inclui a camisa oficial do Java Day Amazonas 2027.',
     },
     {
       q: 'E se eu comprar e não puder ir?',
@@ -72,7 +72,7 @@ export class JavaDayComponent {
     },
     {
       q: 'Posso parcelar?',
-      a: 'Sim, o Sympla aceita parcelamento em até 12x.',
+      a: 'Sim. No Sympla, o ingresso com camisa sai em até 12x e o ingresso simples em até 5x.',
     },
     {
       q: 'Onde e quando acontece?',

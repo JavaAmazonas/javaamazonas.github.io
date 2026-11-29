@@ -69,7 +69,7 @@
           </a>
         </div>
         <p class="jd-rise mt-4 text-sm text-(--jd-muted)" style="--i: 4">
-          R$ 50 com a camisa oficial · até 12x no Sympla
+          A partir de R$ 25 · R$ 50 com a camisa oficial
         </p>
 
         <!-- Contagem regressiva -->
@@ -138,8 +138,36 @@
     </div>
   </section>
 
-  <!-- COMUNIDADE -->
+  <!-- PALESTRANTES -->
   <section class="bg-(--jd-deep)">
+    <div class="jd-reveal mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="text-sm text-(--jd-accent)">Palestrantes</p>
+          <h2 class="jd-display mt-2 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">Quem sobe no palco, em breve</h2>
+        </div>
+        <p class="max-w-sm text-(--jd-text-2)">
+          Estamos fechando os nomes das quatro trilhas. Os palestrantes aparecem aqui e no Sympla assim que forem confirmados.
+        </p>
+      </div>
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        @for (t of topics; track t.title) {
+          <li class="flex items-center gap-4 rounded-2xl border border-dashed border-(--jd-text)/15 p-5">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-(--jd-raised) text-(--jd-muted)" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M20 21a8 8 0 0 0-16 0" /></svg>
+            </span>
+            <span>
+              <span class="block font-medium">A confirmar</span>
+              <span class="block text-sm text-(--jd-text-2)">{{ t.title }}</span>
+            </span>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- COMUNIDADE -->
+  <section class="border-y border-(--jd-line)">
     <div class="jd-reveal mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
       <div class="grid gap-6 lg:grid-cols-2 lg:items-end">
         <h2 class="jd-display text-3xl font-medium leading-tight tracking-[-0.02em] sm:text-4xl">
@@ -150,19 +178,42 @@
           O Java Day é o próximo passo, e a primeira edição só acontece uma vez.
         </p>
       </div>
-      <div class="mt-10 grid grid-cols-2 gap-3 sm:h-80 sm:grid-cols-[2fr_1fr_1fr]">
+      <div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-[2fr_1fr_1fr]">
         <img src="assets/encontro.jpeg" alt="Encontro online da comunidade Java Amazonas" loading="lazy"
-          class="col-span-2 aspect-[16/10] h-full w-full rounded-xl object-cover sm:col-span-1 sm:aspect-auto" />
+          class="col-span-2 aspect-[16/10] w-full rounded-xl object-cover sm:h-80 sm:col-span-1 sm:aspect-auto" />
         <img src="assets/encontro2.jpeg" alt="Participantes de um encontro da comunidade Java Amazonas" loading="lazy"
-          class="aspect-[3/4] h-full w-full rounded-xl object-cover sm:aspect-auto" />
+          class="aspect-[3/4] w-full rounded-xl object-cover sm:h-80 sm:aspect-auto" />
         <img src="assets/event-java.jpeg" alt="Arte de um evento da comunidade sobre programação orientada a eventos em Java" loading="lazy"
-          class="aspect-[3/4] h-full w-full rounded-xl object-cover sm:aspect-auto" />
+          class="aspect-[3/4] w-full rounded-xl object-cover sm:h-80 sm:aspect-auto" />
+      </div>
+      <!-- Quem faz acontecer -->
+      <div class="mt-16 grid overflow-hidden rounded-2xl border border-(--jd-line) bg-(--jd-line) gap-px sm:grid-cols-3">
+        <div class="flex flex-col gap-4 bg-(--jd-card) p-6">
+          <span class="text-sm text-(--jd-muted)">Organização</span>
+          <span class="flex items-center gap-3">
+            <img src="assets/logo-java-jugle.png" alt="" width="36" height="36" class="h-9 w-9" />
+            <span class="font-medium">Java Amazonas</span>
+          </span>
+        </div>
+        <div class="flex flex-col gap-4 bg-(--jd-card) p-6">
+          <span class="text-sm text-(--jd-muted)">Local</span>
+          <a href="https://www.venturus.org.br/" target="_blank" rel="noopener" class="jd-focus self-start rounded opacity-85 transition-opacity hover:opacity-100">
+            <img src="assets/parceiros/venturus.svg" alt="Venturus Centro de Inovação Tecnológica" width="120" height="36" class="h-9 w-auto" />
+          </a>
+        </div>
+        <div class="flex flex-col gap-4 bg-(--jd-card) p-6">
+          <span class="text-sm text-(--jd-muted)">Comunidades parceiras</span>
+          <p class="text-sm leading-6 text-(--jd-text-2)">
+            Sua comunidade quer apoiar o Java Day?
+            <a href="https://discord.com/invite/drYCpFH75g" target="_blank" rel="noopener" class="jd-focus rounded font-medium text-(--jd-text) underline underline-offset-4 hover:text-(--jd-accent)">Fale com a gente no Discord</a>
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- INGRESSOS -->
-  <section id="ingressos" class="scroll-mt-16 border-y border-(--jd-line)">
+  <section id="ingressos" class="scroll-mt-16 bg-(--jd-deep)">
     <div class="jd-reveal mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
       <p class="text-sm text-(--jd-accent)">Ingressos</p>
       <h2 class="jd-display mt-2 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">Escolha como você vai participar</h2>
@@ -201,8 +252,11 @@
         <div class="jd-pass order-2 flex flex-col rounded-2xl border border-(--jd-line) bg-(--jd-card) md:order-1">
           <div class="flex h-[168px] flex-col p-6">
             <h3 class="font-medium">Ingresso</h3>
-            <p class="jd-display mt-auto text-2xl font-medium text-(--jd-text-2)">Valor no Sympla</p>
-            <p class="mt-2 text-sm text-(--jd-muted)">ou em até 12x</p>
+            <div class="mt-auto flex items-baseline gap-2">
+              <span class="text-(--jd-text-2)">R$</span>
+              <span class="jd-display text-5xl font-medium leading-none tabular-nums">25</span>
+            </div>
+            <p class="mt-2 text-sm text-(--jd-muted)">ou em até 5x no Sympla</p>
           </div>
           <div class="mx-6 border-t border-dashed border-(--jd-text)/15"></div>
           <div class="flex flex-1 flex-col p-6">
@@ -231,7 +285,7 @@
   </section>
 
   <!-- FAQ -->
-  <section class="bg-(--jd-deep)">
+  <section class="border-t border-(--jd-line)">
     <div class="jd-reveal mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-24">
       <h2 class="jd-display text-3xl font-medium tracking-[-0.02em] sm:text-4xl">Perguntas frequentes</h2>
       <div class="divide-y divide-(--jd-line) border-y border-(--jd-line)">

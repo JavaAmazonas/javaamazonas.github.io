@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { LandingPageInicioComponent } from './landing-page-inicio.component';
 
@@ -8,7 +9,8 @@ describe('LandingPageInicioComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LandingPageInicioComponent]
+      imports: [LandingPageInicioComponent],
+      providers: [provideRouter([])],
     })
     .compileComponents();
     
