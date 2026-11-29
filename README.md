@@ -133,6 +133,8 @@ ng serve
 ````
 
 
+Antes de mexer no código, leia o [AGENTS.md](AGENTS.md) (stack, comandos, convenções e armadilhas conhecidas), o [design system](doc/design-system.md) e o [mapa do site](doc/site.md).
+
 Java Amazonas web é um projeto de código livre. Estamos comprometidos com um processo de desenvolvimento totalmente transparente e apreciamos muito qualquer contribuição. Esteja você nos ajudando a corrigir bugs, propondo novos recursos, melhorando nossa documentação ou divulgando - adoraríamos tê-lo como parte da comunidade Java Amazonas.  Consulte nossas... a ideia futuramente criar um blog.
 
 - Relatório de bug: se você vir uma mensagem de erro ou encontrar um problema ao usar o site, crie um [bug report](https://github.com/JavaAmazonas/java-amazonas/issues/new?assignees=&labels=type%3A+bug&template=bug.yaml&title=%F0%9F%90%9B+Bug+Report%3A+).
