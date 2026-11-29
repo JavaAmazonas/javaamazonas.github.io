@@ -1,40 +1,130 @@
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(60rem 30rem at 15% -10%, rgb(249 115 22 / 0.22), transparent 60%),
-    radial-gradient(50rem 30rem at 90% 10%, rgb(34 197 94 / 0.18), transparent 60%);
-  pointer-events: none;
+/*
+ * Estilos do Java Day, isolados neste componente (ViewEncapsulation padrão).
+ * Os tokens ficam no :host, então nada aqui vaza para o resto do site.
+ * Direção visual baseada no unslop de Damir Sokolovsky (@heydamir), CC BY 4.0.
+ */
+:host {
+  --jd-deep: #0c0f0c;
+  --jd-bg: #111411;
+  --jd-card: #171b17;
+  --jd-raised: #20251f;
+  --jd-line: rgb(236 240 232 / 0.08);
+  --jd-text: #ecefe8;
+  --jd-text-2: #a7ada2;
+  --jd-muted: #8a9185;
+  --jd-accent: #e0803f;
+  --jd-accent-hover: #ea9258;
+  --jd-leaf: #7cc46a;
+  --jd-disc: #e6f2cf;
+  --jd-ink: #1d1a14;
+  --jd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  display: block;
 }
 
-.pulse-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 9999px;
-  background: rgb(251 146 60);
-  animation: pulse-dot 1.6s ease-in-out infinite;
+.jd-display {
+  font-family: "Bricolage Grotesque", Roboto, sans-serif;
 }
 
-.cta-glow {
-  box-shadow: 0 0 0 0 rgb(249 115 22 / 0.55);
-  animation: cta-glow 2.4s ease-out infinite;
+/* Duke da comunidade sobre o disco do logo redondo. O cocar é a mesma imagem
+   recortada no topo: brota uma vez ao carregar e balança no hover. */
+.jd-disc {
+  background: var(--jd-disc);
+  animation: jd-rise 600ms var(--jd-ease) both;
 }
 
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(1.5); }
+.jd-duke-body {
+  clip-path: inset(27.5% 0 0 0);
+  animation: jd-rise 640ms var(--jd-ease) 120ms both;
 }
 
-@keyframes cta-glow {
-  0% { box-shadow: 0 0 0 0 rgb(249 115 22 / 0.55); }
-  70% { box-shadow: 0 0 0 14px rgb(249 115 22 / 0); }
-  100% { box-shadow: 0 0 0 0 rgb(249 115 22 / 0); }
+.jd-leaves,
+.jd-duke-leaves {
+  transform-origin: 50% 27.5%;
+}
+
+.jd-duke-leaves {
+  clip-path: inset(0 0 72.5% 0);
+  animation: jd-sprout 560ms var(--jd-ease) 520ms both;
+}
+
+.jd-mascot:hover .jd-leaves {
+  animation: jd-rustle 700ms var(--jd-ease);
+}
+
+@keyframes jd-sprout {
+  from {
+    opacity: 0;
+    transform: scaleY(0.4);
+  }
+}
+
+@keyframes jd-rustle {
+  30% {
+    transform: rotate(-2deg);
+  }
+  65% {
+    transform: rotate(1.5deg);
+  }
+}
+
+/* Cartões de preço em forma de ingresso: picote com dois recortes */
+.jd-pass {
+  mask:
+    radial-gradient(circle 10px at 0 var(--y, 168px), #0000 97%, #000),
+    radial-gradient(circle 10px at 100% var(--y, 168px), #0000 97%, #000);
+  mask-composite: intersect;
+}
+
+.jd-btn {
+  transition:
+    background-color 150ms var(--jd-ease),
+    border-color 150ms var(--jd-ease),
+    transform 150ms var(--jd-ease);
+}
+
+.jd-btn:active {
+  transform: scale(0.98);
+}
+
+.jd-btn:focus-visible,
+.jd-focus:focus-visible {
+  outline: 2px solid var(--jd-accent);
+  outline-offset: 3px;
+}
+
+/* Uma entrada no carregamento: fade e subida curtos, com stagger */
+.jd-rise {
+  animation: jd-rise 480ms var(--jd-ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Seções revelam ao entrar na tela, só onde o navegador suporta scroll-driven animation */
+@supports (animation-timeline: view()) {
+  .jd-reveal {
+    animation: jd-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@keyframes jd-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse-dot,
-  .cta-glow {
+  .jd-rise,
+  .jd-reveal,
+  .jd-disc,
+  .jd-duke-body,
+  .jd-duke-leaves,
+  .jd-mascot:hover .jd-leaves {
     animation: none;
+  }
+
+  .jd-btn {
+    transition: none;
   }
 }

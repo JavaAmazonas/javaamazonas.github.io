@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -7,6 +8,11 @@ interface Countdown {
   minutes: number;
   seconds: number;
 }
+
+/** Fonte de títulos usada só nesta página: carregada aqui para não pesar no resto do site. */
+const DISPLAY_FONT_ID = 'jd-display-font';
+const DISPLAY_FONT_URL =
+  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&display=swap';
 
 @Component({
   selector: 'app-java-day',
@@ -25,24 +31,27 @@ export class JavaDayComponent {
   readonly started = signal(Date.now() >= this.eventStart);
   readonly openFaq = signal<number | null>(null);
 
+  readonly benefits = [
+    'Sair sabendo o que mudou no Java e no Spring e o que já dá para usar amanhã',
+    'Ver IA de verdade rodando em Java com LangChain4j e Spring AI',
+    'Entender o caminho para vagas nacionais e internacionais sem sair do Amazonas',
+    'Conhecer gente da área: indicação ainda é o atalho mais rápido para a próxima vaga',
+  ];
+
   readonly topics = [
     {
-      icon: '☕',
       title: 'O Java de hoje',
       text: 'As versões mais recentes da linguagem e da JVM, as mudanças no ecossistema Spring e as boas práticas atuais.',
     },
     {
-      icon: '🤖',
       title: 'IA com Java',
       text: 'LangChain4j, Spring AI, agentes e LLMs rodando no back-end: IA aplicada ao que você já usa no dia a dia.',
     },
     {
-      icon: '⚛️',
       title: 'Computação quântica',
       text: 'Uma introdução sem pré-requisitos ao que vem depois e a como isso chega até quem programa.',
     },
     {
-      icon: '🚀',
       title: 'Carreira',
       text: 'Como crescer em tecnologia, continuar relevante na era da IA e conseguir vagas nacionais e internacionais morando no Amazonas.',
     },
@@ -72,6 +81,8 @@ export class JavaDayComponent {
   ];
 
   constructor() {
+    this.loadDisplayFont();
+
     const id = setInterval(() => {
       this.countdown.set(this.computeCountdown());
       this.started.set(Date.now() >= this.eventStart);
@@ -85,6 +96,16 @@ export class JavaDayComponent {
 
   pad(value: number): string {
     return value.toString().padStart(2, '0');
+  }
+
+  private loadDisplayFont(): void {
+    const doc = inject(DOCUMENT);
+    if (doc.getElementById(DISPLAY_FONT_ID)) return;
+    const link = doc.createElement('link');
+    link.id = DISPLAY_FONT_ID;
+    link.rel = 'stylesheet';
+    link.href = DISPLAY_FONT_URL;
+    doc.head.appendChild(link);
   }
 
   private computeCountdown(): Countdown {
