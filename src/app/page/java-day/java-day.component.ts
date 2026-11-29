@@ -19,11 +19,6 @@ interface Countdown {
   seconds: number;
 }
 
-/** Fonte de títulos usada só nesta página: carregada aqui para não pesar no resto do site. */
-const DISPLAY_FONT_ID = 'jd-display-font';
-const DISPLAY_FONT_URL =
-  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&display=swap';
-
 @Component({
   selector: 'app-java-day',
   imports: [RouterLink],
@@ -117,8 +112,6 @@ export class JavaDayComponent {
   ];
 
   constructor() {
-    this.loadDisplayFont();
-
     const id = setInterval(() => {
       this.countdown.set(this.computeCountdown());
       this.started.set(Date.now() >= this.eventStart);
@@ -247,16 +240,6 @@ export class JavaDayComponent {
         el.removeEventListener('pointerleave', leave);
       });
     });
-  }
-
-  private loadDisplayFont(): void {
-    const doc = this.doc;
-    if (doc.getElementById(DISPLAY_FONT_ID)) return;
-    const link = doc.createElement('link');
-    link.id = DISPLAY_FONT_ID;
-    link.rel = 'stylesheet';
-    link.href = DISPLAY_FONT_URL;
-    doc.head.appendChild(link);
   }
 
   private computeCountdown(): Countdown {

@@ -20,8 +20,11 @@
   display: block;
 }
 
+/* Tribeca ("jungle"), a fonte do site (declarada no app.component.css) */
 .jd-display {
-  font-family: "Bricolage Grotesque", Roboto, sans-serif;
+  font-family: jungle, Roboto, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
 /* Duke da comunidade sobre o disco do logo redondo. O cocar é a mesma imagem

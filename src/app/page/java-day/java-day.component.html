@@ -70,8 +70,8 @@
           </span>
         </p>
 
-        <h1 class="jd-display jd-rise mt-4 text-[56px] font-medium leading-[0.95] tracking-[-0.03em] sm:text-[80px] lg:text-[96px]" style="--i: 1">
-          Java Day<br />Amazonas <span class="text-(--jd-muted)">2027</span>
+        <h1 class="jd-display jd-rise mt-4 text-[44px] leading-none sm:text-[64px] lg:text-[72px]" style="--i: 1">
+          Java Day<br />Amazonas<br /><span class="text-(--jd-muted)">2027</span>
         </h1>
 
         <dl class="jd-rise mt-8 grid grid-cols-3 border-y border-(--jd-line)" style="--i: 2">
@@ -112,7 +112,7 @@
         @if (!started()) {
           <div class="jd-rise mt-8 flex items-baseline gap-3 text-(--jd-text-2)" style="--i: 5" role="timer" aria-label="Tempo até o evento">
             <span class="text-sm">Faltam</span>
-            <span class="jd-display text-3xl font-medium tabular-nums text-(--jd-text)">{{ countdown().days }}</span>
+            <span class="jd-display text-3xl tabular-nums text-(--jd-text)">{{ countdown().days }}</span>
             <span class="text-sm">dias e</span>
             <span class="text-lg tabular-nums text-(--jd-text)">{{ pad(countdown().hours) }}:{{ pad(countdown().minutes) }}:{{ pad(countdown().seconds) }}</span>
           </div>
@@ -125,7 +125,7 @@
   <section class="bg-(--jd-deep)">
     <div class="jd-reveal mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-24">
       <div>
-        <h2 class="jd-display text-3xl font-medium leading-tight tracking-[-0.02em] sm:text-4xl">
+        <h2 class="text-3xl font-medium leading-tight sm:text-4xl">
           A tecnologia não espera.
           <span class="block text-(--jd-text-2)">Sua carreira também não deveria.</span>
         </h2>
@@ -156,7 +156,7 @@
       <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p class="text-sm text-(--jd-accent)">O que você vai ver</p>
-          <h2 class="jd-display mt-2 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">4 trilhas em uma tarde</h2>
+          <h2 class="jd-display mt-2 text-3xl leading-tight sm:text-4xl">4 trilhas em uma tarde</h2>
         </div>
         <p class="max-w-sm text-(--jd-text-2)">
           Não precisa ser especialista. Se você programa, estuda ou só tem curiosidade, é para você.
@@ -165,8 +165,8 @@
       <ol class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-(--jd-line) bg-(--jd-line) sm:grid-cols-2 lg:grid-cols-4">
         @for (t of topics; track t.title; let i = $index) {
           <li class="jd-item group bg-(--jd-card) p-6 transition-colors duration-150 hover:bg-(--jd-raised)" [style.--i]="i">
-            <span class="text-sm tabular-nums text-(--jd-muted) transition-colors duration-150 group-hover:text-(--jd-accent)">0{{ i + 1 }}</span>
-            <h3 class="jd-display mt-8 text-xl font-medium">{{ t.title }}</h3>
+            <span class="jd-display text-2xl text-(--jd-muted) transition-colors duration-150 group-hover:text-(--jd-accent)">0{{ i + 1 }}</span>
+            <h3 class="mt-8 text-xl font-medium">{{ t.title }}</h3>
             <p class="mt-2 text-sm leading-6 text-(--jd-text-2)">{{ t.text }}</p>
           </li>
         }
@@ -180,7 +180,7 @@
       <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p class="text-sm text-(--jd-accent)">Palestrantes</p>
-          <h2 class="jd-display mt-2 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">Quem sobe no palco, em breve</h2>
+          <h2 class="jd-display mt-2 text-3xl leading-tight sm:text-4xl">Quem sobe no palco, em breve</h2>
         </div>
         <p class="max-w-sm text-(--jd-text-2)">
           Estamos fechando os nomes das quatro trilhas. Os palestrantes aparecem aqui e no Sympla assim que forem confirmados.
@@ -206,7 +206,7 @@
   <section class="border-y border-(--jd-line)">
     <div class="jd-reveal mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
       <div class="grid gap-6 lg:grid-cols-2 lg:items-end">
-        <h2 class="jd-display text-3xl font-medium leading-tight tracking-[-0.02em] sm:text-4xl">
+        <h2 class="text-3xl font-medium leading-tight sm:text-4xl">
           Feito pela comunidade que já move o Java no Amazonas
         </h2>
         <p class="leading-7 text-(--jd-text-2)">
@@ -251,7 +251,7 @@
           </ul>
           <p class="text-sm leading-6 text-(--jd-text-2)">
             Sua comunidade também quer apoiar?
-            <a href="https://discord.com/invite/drYCpFH75g" target="_blank" rel="noopener" class="jd-focus rounded font-medium text-(--jd-text) underline underline-offset-4 hover:text-(--jd-accent)">Fale com a gente no Discord</a>
+            <a href="https://chat.whatsapp.com/BwsPEqCdhw47JSKWRT6JF9" target="_blank" rel="noopener" class="jd-focus rounded font-medium text-(--jd-text) underline underline-offset-4 hover:text-(--jd-accent)">Fale com a gente no grupo do WhatsApp</a>
           </p>
         </div>
       </div>
@@ -262,7 +262,7 @@
   <section id="ingressos" class="scroll-mt-16 bg-(--jd-deep)">
     <div class="jd-reveal mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
       <p class="text-sm text-(--jd-accent)">Ingressos</p>
-      <h2 class="jd-display mt-2 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">Escolha como você vai participar</h2>
+      <h2 class="jd-display mt-2 text-3xl leading-tight sm:text-4xl">Escolha como você vai participar</h2>
 
       <div class="mt-12 grid max-w-4xl items-stretch gap-6 md:grid-cols-2">
 
@@ -275,7 +275,7 @@
             </div>
             <div class="mt-auto flex items-baseline gap-2">
               <span class="text-(--jd-text-2)">R$</span>
-              <span class="jd-display text-5xl font-medium leading-none tabular-nums">50</span>
+              <span class="jd-display text-5xl leading-none">50</span>
             </div>
             <p class="mt-2 text-sm text-(--jd-muted)">ou em até 12x no Sympla</p>
           </div>
@@ -300,7 +300,7 @@
             <h3 class="font-medium">Ingresso</h3>
             <div class="mt-auto flex items-baseline gap-2">
               <span class="text-(--jd-text-2)">R$</span>
-              <span class="jd-display text-5xl font-medium leading-none tabular-nums">25</span>
+              <span class="jd-display text-5xl leading-none">25</span>
             </div>
             <p class="mt-2 text-sm text-(--jd-muted)">ou em até 5x no Sympla</p>
           </div>
@@ -333,7 +333,7 @@
   <!-- FAQ -->
   <section id="duvidas" class="scroll-mt-16 border-t border-(--jd-line)">
     <div class="jd-reveal mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-24">
-      <h2 class="jd-display text-3xl font-medium tracking-[-0.02em] sm:text-4xl">Perguntas frequentes</h2>
+      <h2 class="jd-display text-3xl leading-tight sm:text-4xl">Perguntas frequentes</h2>
       <div class="divide-y divide-(--jd-line) border-y border-(--jd-line)">
         @for (f of faqs; track f.q; let i = $index) {
           <div>
@@ -354,7 +354,7 @@
   <!-- CTA FINAL -->
   <section class="border-t border-(--jd-line)">
     <div class="jd-reveal mx-auto flex max-w-6xl flex-col items-start gap-8 px-4 py-24 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:py-32">
-      <h2 class="jd-display max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.02em] sm:text-5xl">
+      <h2 class="max-w-3xl text-4xl font-medium leading-[1.1] sm:text-5xl">
         Daqui a alguns anos, alguém vai dizer
         <span class="text-(--jd-accent)">“eu estava no primeiro Java Day Amazonas”</span>.
         <span class="text-(--jd-text-2)">Que seja você.</span>
