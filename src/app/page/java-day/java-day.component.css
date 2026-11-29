@@ -1,0 +1,40 @@
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60rem 30rem at 15% -10%, rgb(249 115 22 / 0.22), transparent 60%),
+    radial-gradient(50rem 30rem at 90% 10%, rgb(34 197 94 / 0.18), transparent 60%);
+  pointer-events: none;
+}
+
+.pulse-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: rgb(251 146 60);
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+.cta-glow {
+  box-shadow: 0 0 0 0 rgb(249 115 22 / 0.55);
+  animation: cta-glow 2.4s ease-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.5); }
+}
+
+@keyframes cta-glow {
+  0% { box-shadow: 0 0 0 0 rgb(249 115 22 / 0.55); }
+  70% { box-shadow: 0 0 0 14px rgb(249 115 22 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(249 115 22 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot,
+  .cta-glow {
+    animation: none;
+  }
+}
