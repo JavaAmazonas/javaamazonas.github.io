@@ -4,18 +4,18 @@
  * Direção visual baseada no unslop de Damir Sokolovsky (@heydamir), CC BY 4.0.
  */
 :host {
-  --jd-deep: #0c0f0c;
-  --jd-bg: #111411;
-  --jd-card: #171b17;
-  --jd-raised: #20251f;
-  --jd-line: rgb(236 240 232 / 0.08);
-  --jd-text: #ecefe8;
-  --jd-text-2: #a7ada2;
-  --jd-muted: #8a9185;
-  --jd-accent: #e0803f;
-  --jd-accent-hover: #ea9258;
+  --jd-deep: #08090c;
+  --jd-bg: #0d0f13;
+  --jd-card: #14171d;
+  --jd-raised: #1c2028;
+  --jd-line: rgb(236 238 242 / 0.08);
+  --jd-text: #eceef2;
+  --jd-text-2: #a4a9b4;
+  --jd-muted: #868c98;
+  --jd-accent: #e8843f;
+  --jd-accent-hover: #f09a5c;
   --jd-leaf: #7cc46a;
-  --jd-ink: #1d1a14;
+  --jd-ink: #14100c;
   --jd-ease: cubic-bezier(0.22, 1, 0.36, 1);
   display: block;
 }

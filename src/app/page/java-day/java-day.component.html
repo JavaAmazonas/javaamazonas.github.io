@@ -223,10 +223,10 @@
           class="aspect-[3/4] w-full rounded-xl object-cover sm:h-80 sm:aspect-auto" />
       </div>
       <!-- Quem faz acontecer -->
-      <div class="mt-16 grid overflow-hidden rounded-2xl border border-(--jd-line) bg-(--jd-line) gap-px sm:grid-cols-3">
+      <div class="mt-16 grid gap-px overflow-hidden rounded-2xl border border-(--jd-line) bg-(--jd-line) sm:grid-cols-2 lg:grid-cols-4">
         <div class="flex flex-col gap-4 bg-(--jd-card) p-6">
           <span class="text-sm text-(--jd-muted)">Organização</span>
-          <span class="flex items-center gap-3">
+          <span class="flex h-9 items-center gap-3">
             <img src="assets/logo-java-jugle.png" alt="" width="36" height="36" class="h-9 w-9" />
             <span class="font-medium">Java Amazonas</span>
           </span>
@@ -237,12 +237,18 @@
             <img src="assets/parceiros/venturus.svg" alt="Venturus Centro de Inovação Tecnológica" width="120" height="36" class="h-9 w-auto" />
           </a>
         </div>
-        <div class="flex flex-col gap-4 bg-(--jd-card) p-6">
+        <div class="flex flex-col gap-4 bg-(--jd-card) p-6 sm:col-span-2">
           <span class="text-sm text-(--jd-muted)">Comunidades parceiras</span>
-          <span class="flex items-center gap-3">
-            <img src="assets/parceiros/power-bi-manaus.png" alt="" width="36" height="36" class="h-9 w-9 rounded-full" />
-            <span class="font-medium">Power BI Manaus</span>
-          </span>
+          <ul class="flex flex-wrap gap-x-6 gap-y-4">
+            @for (c of partners; track c.name) {
+              <li>
+                <a [href]="c.href" target="_blank" rel="noopener" class="jd-focus group flex h-9 items-center gap-3 rounded">
+                  <img [src]="c.logo" alt="" [width]="c.w" [height]="c.h" class="h-9 w-auto" [class.rounded-full]="c.round" />
+                  <span class="font-medium transition-colors group-hover:text-(--jd-accent)">{{ c.name }}</span>
+                </a>
+              </li>
+            }
+          </ul>
           <p class="text-sm leading-6 text-(--jd-text-2)">
             Sua comunidade também quer apoiar?
             <a href="https://discord.com/invite/drYCpFH75g" target="_blank" rel="noopener" class="jd-focus rounded font-medium text-(--jd-text) underline underline-offset-4 hover:text-(--jd-accent)">Fale com a gente no Discord</a>

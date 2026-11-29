@@ -52,6 +52,16 @@ export class SliderEventComponent {
       linkLabel: 'Comprar no Sympla',
     },
     {
+      id: 'confraternizacao-2026',
+      status: 'past',
+      label: 'Já aconteceu · confraternização',
+      title: 'Confraternização de fim de ano',
+      desc: 'Comunidade também é encontro fora do palco: a galera se reuniu à noite na Ponta Negra para comer, conversar e fechar o ano junto.',
+      img: 'assets/confraternizacao-2026.jpeg',
+      imgAlt: 'Membros da comunidade Java Amazonas reunidos à noite na Ponta Negra, sob luzes de Natal',
+      date: '28 de novembro de 2026 · à noite · Ponta Negra',
+    },
+    {
       id: 'primeiro-evento',
       status: 'past',
       label: 'Já aconteceu',

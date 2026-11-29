@@ -35,19 +35,19 @@
           @if (ev.status === 'next') {
             <!-- Evento principal: Java Day -->
             <article class="grid h-full overflow-hidden rounded-2xl border border-gray-300 bg-white md:grid-cols-[2fr_3fr] dark:border-gray-700 dark:bg-gray-900">
-              <div class="grid place-items-center bg-[#e6f2cf] p-8">
+              <div class="grid place-items-center bg-[#0d0f13] p-8">
                 <img [src]="ev.img" [alt]="ev.imgAlt" width="640" height="661" class="h-48 w-auto md:h-64" />
               </div>
               <div class="flex flex-col justify-center p-6 md:p-10">
                 <p class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-                  <span class="h-2 w-2 rounded-full bg-[#e0803f]" aria-hidden="true"></span>{{ ev.label }}
+                  <span class="h-2 w-2 rounded-full bg-[#e8843f]" aria-hidden="true"></span>{{ ev.label }}
                 </p>
                 <h3 class="mt-3 text-3xl font-semibold tracking-tight text-gray-900 md:text-4xl dark:text-white">{{ ev.title }}</h3>
                 <p class="mt-3 max-w-xl leading-7 text-gray-700 dark:text-gray-300">{{ ev.desc }}</p>
                 <p class="mt-4 text-sm text-gray-600 dark:text-gray-400">{{ ev.date }}</p>
                 <div class="mt-8 flex flex-wrap gap-3">
                   <a [routerLink]="ev.route"
-                    class="inline-flex h-11 items-center rounded-lg bg-[#e0803f] px-5 font-medium text-[#1d1a14] transition-colors hover:bg-[#ea9258] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500">
+                    class="inline-flex h-11 items-center rounded-lg bg-[#e8843f] px-5 font-medium text-[#14100c] transition-colors hover:bg-[#f09a5c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500">
                     Ver o evento
                   </a>
                   <a [href]="ev.link" target="_blank" rel="noopener"

@@ -67,6 +67,13 @@ export class JavaDayComponent {
     'Conhecer gente da área: indicação ainda é o atalho mais rápido para a próxima vaga',
   ];
 
+  /** Comunidades parceiras (logos em src/assets/parceiros). */
+  readonly partners = [
+    { name: 'NorteJS', logo: 'assets/parceiros/nortejs.svg', href: 'https://nortejs.js.org/', w: 41, h: 36, round: false },
+    { name: 'PHP Manaus', logo: 'assets/parceiros/php-manaus.png', href: 'https://phpmanaus.com.br/', w: 51, h: 36, round: false },
+    { name: 'Power BI Manaus', logo: 'assets/parceiros/power-bi-manaus.png', href: 'https://linktr.ee/powerbimanaus', w: 36, h: 36, round: true },
+  ];
+
   readonly topics = [
     {
       title: 'O Java de hoje',
