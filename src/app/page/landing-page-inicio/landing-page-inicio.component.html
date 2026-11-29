@@ -1,43 +1,19 @@
 <app-header-landing-page></app-header-landing-page>
 <!-- Start block -->
-<style>
-  .img-t {
-    background-image: url('/assets/output-onlinepngtools.png');
-    background-size: cover;
-    /* filter: brightness(50%); */
-  }
-
-  .img-t::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    /* max-width: 200% !important; */
-    opacity: .3 !important;
-
-    height: 100%;
-    /* background-color: rgb(128, 128, 128, 0.9); */
-  }
-
-  .dark:img-t-dark {
-    /* @apply bg-no-repeat bg-center bg-cover; */
-    background-image: none;
-  }
-</style>
-<section class="bg-zinc-300 dark:bg-gray-900 relative" id="inicio">
-  <div class="">
-    <div class="max-w-screen-xl grid px-4 pt-20 pb-8 mx-auto lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12 lg:pt-28 z-10">
-      <div class="mr-auto place-self-center lg:col-span-7 ">
-        <p class=" font-light text-zinc-600 dark:text-gray-400">Alô programador (a) Java! Conheça a</p>
-        <h1
-          class="in-left max-w-2xl lb-4 text-4xl max-sm:text-3xl font-extrabold leading-none tracking-tight md:text-5xl xl:text-6xl dark:text-white z-0">
-          Comunidade<br>Java Amazonas</h1>
-        <p class="mt-2 max-w-2xl mb-6 font-light text-zinc-600 lg:mb-8 md:text-lg lg:text-xl dark:text-gray-400">A
-          comunidade foi criada com o intuito de promover a linguagem de programação Java no Amazonas.
-          Ela representa uma forma de conectar, comunicar e colaborar com outros desenvolvedores do estado,
-          compartilhando conhecimentos com o objetivo de expandir e fortalecer as comunidades de tecnologia da região.
-        </p>
-        <div class="flex flex-col gap-3 sm:flex-row">
+<section class="relative overflow-hidden bg-zinc-300 dark:bg-gray-900" id="inicio">
+  <div class="mx-auto grid max-w-screen-xl items-center gap-8 px-4 pb-32 pt-24 lg:min-h-[100svh] lg:grid-cols-12 lg:pb-40 lg:pt-28">
+    <div class="order-2 lg:order-1 lg:col-span-7">
+      <p class="cine-fade font-light text-zinc-600 dark:text-gray-400" style="--d: 0">Alô programador (a) Java! Conheça a</p>
+      <h1 class="mt-2 max-w-2xl text-4xl leading-none tracking-tight text-gray-900 max-sm:text-3xl md:text-5xl xl:text-6xl dark:text-white">
+        <span class="cine-line"><span style="--d: 1">Comunidade</span></span>
+        <span class="cine-line"><span style="--d: 2">Java Amazonas</span></span>
+      </h1>
+      <p class="cine-fade mb-6 mt-4 max-w-2xl font-light text-zinc-600 md:text-lg lg:mb-8 lg:text-xl dark:text-gray-400" style="--d: 3">A
+        comunidade foi criada com o intuito de promover a linguagem de programação Java no Amazonas.
+        Ela representa uma forma de conectar, comunicar e colaborar com outros desenvolvedores do estado,
+        compartilhando conhecimentos com o objetivo de expandir e fortalecer as comunidades de tecnologia da região.
+      </p>
+        <div class="cine-fade flex flex-col gap-3 sm:flex-row" style="--d: 4">
           <a href="https://chat.whatsapp.com/BwsPEqCdhw47JSKWRT6JF9" target="_blank" rel="noopener"
             class="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-green-700 px-6 text-sm font-medium text-white transition-colors hover:bg-green-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300 dark:focus-visible:ring-green-900">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" /></svg>
@@ -54,11 +30,19 @@
             Ver no GitHub
           </a>
         </div>
-      </div>
-      <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
-        <img class="floating" src="../assets/java_AM_no_sides.png" alt="hero image" height="">
+    </div>
+    <div class="order-1 flex justify-center lg:order-2 lg:col-span-5">
+      <div class="cine-depth w-40 sm:w-56 lg:w-full">
+        <img class="cine-duke w-full" src="../assets/java_AM_no_sides.png" width="640" height="661"
+          alt="Duke, mascote do Java, com cocar de folhas: o logo da comunidade Java Amazonas" />
       </div>
     </div>
+  </div>
+
+  <!-- Encontro das Águas: as duas águas correm em sentidos opostos com a rolagem -->
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 overflow-hidden lg:h-28" aria-hidden="true">
+    <svg class="cine-water cine-water-a absolute bottom-3 left-0 h-full text-amber-800/25 dark:text-amber-700/20" viewBox="0 0 2880 80" preserveAspectRatio="none" fill="currentColor"><path d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40 V80 H0 Z" /></svg>
+    <svg class="cine-water cine-water-b absolute bottom-0 left-0 h-full text-zinc-200 dark:text-gray-800" viewBox="0 0 2880 80" preserveAspectRatio="none" fill="currentColor"><path d="M0 48 Q180 16 360 48 T720 48 T1080 48 T1440 48 T1800 48 T2160 48 T2520 48 T2880 48 V80 H0 Z" /></svg>
   </div>
 </section>
 <!-- End block -->
@@ -201,7 +185,7 @@
     <div class="max-w-screen-xl px-4 py-8 mx-auto space-y-12 lg:space-y-20 lg:py-24 lg:px-6">
       <!-- Row -->
       <div class="items-center gap-8 lg:grid lg:grid-cols-2 xl:gap-16">
-        <div class="text-zinc-600 sm:text-lg dark:text-gray-400">
+        <div class="cine-reveal text-zinc-600 sm:text-lg dark:text-gray-400">
           <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">Por que aprender Java?
           </h2>
           <p class="mb-8 font-light lg:text-xl">Essa pergunta é um pouco difícil, não é só pelo poder da linguagem de
@@ -252,7 +236,7 @@
       <div class="items-center gap-8 lg:grid lg:grid-cols-2 xl:gap-16">
         <img class="img-hiddenShow hidden w-full mb-4 rounded-lg lg:mb-0 lg:flex" src="../assets/doke.png"
           alt="doke convidando" style="width: 270px;">
-        <div class="text-gray-500 sm:text-lg dark:text-gray-400">
+        <div class="cine-reveal text-gray-500 sm:text-lg dark:text-gray-400">
           <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">Venha ser feliz com
             qualquer linguagem</h2>
           <p class="mb-8 font-light lg:text-xl">Em um mundo cada vez mais
@@ -329,7 +313,7 @@
 <section class="bg-zinc-300 dark:bg-gray-900" id="sobre">
   <div
     class="items-center max-w-screen-xl px-4 py-8 mx-auto lg:grid lg:grid-cols-4 lg:gap-16 xl:gap-24 lg:py-24 lg:px-6">
-    <div class="col-span-2 mb-8">
+    <div class="cine-reveal col-span-2 mb-8">
       <p class="text-lg font-medium text-green-800 dark:text-green-500">Hello world</p>
       <h2 class="mt-3 mb-4 text-3xl font-extrabold tracking-tight text-gray-900 md:text-3xl dark:text-white">Sobre a
         comunidade Java Amazonas</h2>
@@ -418,7 +402,7 @@
 <!-- Start block -->
 <section class="bg-zinc-200 dark:bg-gray-800">
   <div class="max-w-screen-xl px-4 py-8 mx-auto text-center lg:py-24 lg:px-6">
-    <figure class="max-w-screen-md mx-auto">
+    <figure class="cine-reveal max-w-screen-md mx-auto">
       <svg class="h-12 mx-auto mb-3 text-gray-400 dark:text-gray-600" viewBox="0 0 24 27" fill="none"
         xmlns="http://www.w3.org/2000/svg">
         <path
@@ -430,7 +414,7 @@
           ajuda seus membros a crescer e se desenvolver.”</p>
       </blockquote>
       <figcaption class="flex items-center justify-center mt-6 space-x-3">
-        <img class="w-6 h-6 rounjed-full" src="../assets/doke.png" alt="profile picture">
+        <img class="w-6 h-6 rounded-full" src="../assets/doke.png" alt="profile picture">
         <div class="flex items-center divide-x-2 divide-gray-500 dark:divide-gray-700">
           <div class="pr-3 font-medium text-gray-900 dark:text-white">Scott Peck</div>
           <div class="pl-3 text-sm font-light text-gray-500 dark:text-gray-400">Psicoterapeuta Americano</div>
@@ -443,8 +427,8 @@
 <!-- Start block -->
 <section class="bg-zinc-300 dark:bg-gray-900">
   <div class="text-black dark:text-white max-w-screen-xl mx-auto py-8 px-4 lg:py-16 lg:px-6">
-    <div class="text-center mb-10">
-      <h2 class="text-4xl tracking-tight font-bold text-primary-800">Mas por que participar de uma
+    <div class="cine-reveal text-center mb-10">
+      <h2 class="text-4xl tracking-tight font-bold text-gray-900 dark:text-white">Mas por que participar de uma
         comunidade?
       </h2>
       <p class="mt-3 text-gray-600 dark:text-gray-400 ">Participar de um grupo de usuários Java é uma ótima maneira de
@@ -461,14 +445,14 @@
       <!-- end can help image -->
 
       <div class="flex-1 flex flex-col sm:flex-row flex-wrap -mb-4 -mx-2">
-        <div class="w-full sm:w-1/2 mb-4 px-2 ">
+        <div class="cine-reveal w-full sm:w-1/2 mb-4 px-2" style="--i: 0">
           <div class="h-full py-4 px-6 border border-green-500 border-t-0 border-l-0 rounded-br-xl">
             <h3 class="text-2xl font-bold text-md mb-6">Networking:</h3>
             <p class="text-sm text-gray-600 dark:text-gray-400">Conecte-se com outros desenvolvedores Java da sua
               região.</p>
           </div>
         </div>
-        <div class="w-full sm:w-1/2 mb-4 px-2 ">
+        <div class="cine-reveal w-full sm:w-1/2 mb-4 px-2" style="--i: 1">
           <div class="h-full py-4 px-6 border border-green-500 border-t-0 border-l-0 rounded-br-xl">
             <h3 class="text-2xl font-bold text-md mb-6">Compartilhamento de experiências</h3>
             <p class="text-sm text-gray-600 dark:text-gray-400">Aprenda com outros profissionais e compartilhe seus
@@ -476,7 +460,7 @@
           </div>
         </div>
 
-        <div class="w-full sm:w-1/2 mb-4 px-2 ">
+        <div class="cine-reveal w-full sm:w-1/2 mb-4 px-2" style="--i: 2">
           <div class="h-full py-4 px-6 border border-green-500 border-t-0 border-l-0 rounded-br-xl">
             <h3 class="text-2xl font-bold text-md mb-6">Fortalecimento</h3>
             <p class="text-sm text-gray-600 dark:text-gray-400">Ajude a construir uma comunidade Java vibrante em
@@ -484,7 +468,7 @@
           </div>
         </div>
 
-        <div class="w-full sm:w-1/2 mb-4 px-2 ">
+        <div class="cine-reveal w-full sm:w-1/2 mb-4 px-2" style="--i: 3">
           <div class="h-full py-4 px-6 border border-green-500 border-t-0 border-l-0 rounded-br-xl">
             <h3 class="text-2xl font-bold text-md mb-6">Compartilhamento</h3>
             <p class="text-sm text-gray-600 dark:text-gray-400">Acesse palestras, workshops e outros eventos sobre as
@@ -502,7 +486,7 @@
 
 <section class="bg-zinc-200 dark:bg-gray-800" id="evento">
   <div class="max-w-screen-xl px-4 py-8 mx-auto lg:py-24 lg:px-6">
-    <div class="max-w-screen-md mx-auto mb-8 text-center lg:mb-12">
+    <div class="cine-reveal max-w-screen-md mx-auto mb-8 text-center lg:mb-12">
       <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">Eventos</h2>
       <p class="mb-5 font-light text-gray-700 sm:text-xl dark:text-gray-400">Mergulhe em eventos, workshops e aulas
         cuidadosamente elaborados para expandir seus horizontes e alimentar sua paixão pelo conhecimento.</p>
@@ -589,7 +573,7 @@
 <section class="bg-zinc-300 dark:bg-gray-900 pt-8">
   <div class="max-w-screen-xl px-4 pb-8 mx-auto lg:pb-24 lg:px-6 ">
     <h2
-      class="mb-6 text-3xl font-extrabold tracking-tight text-center text-gray-900 lg:mb-8 lg:text-3xl dark:text-white">
+      class="cine-reveal mb-6 text-3xl font-extrabold tracking-tight text-center text-gray-900 lg:mb-8 lg:text-3xl dark:text-white">
       Perguntas frequentes</h2>
     <div class="max-w-screen-md mx-auto">
       <div id="accordion-flush" data-accordion="collapse"
@@ -735,9 +719,31 @@
 </section>
 <!-- End block -->
 <!-- Start block -->
+<!-- Comunidades parceiras: marquee que pausa no hover e vira lista estática com movimento reduzido -->
+<section class="border-b border-gray-300 bg-zinc-200 py-12 dark:border-gray-700 dark:bg-gray-800" aria-labelledby="parceiros-titulo">
+  <h2 id="parceiros-titulo" class="cine-reveal px-4 text-center text-sm text-gray-600 dark:text-gray-400">Comunidades e parceiros que caminham com a gente</h2>
+  <div class="cine-marquee mt-8 overflow-hidden">
+    <ul class="cine-track items-center">
+      @for (group of [0, 1]; track group) {
+        @for (p of partners; track p.name) {
+          <li [class.cine-dup]="group === 1" [attr.aria-hidden]="group === 1 ? 'true' : null" class="px-8">
+            <a [href]="p.href" target="_blank" rel="noopener" [attr.tabindex]="group === 1 ? -1 : null"
+              class="flex h-12 items-center gap-3 rounded-lg px-2 text-gray-900 transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300 dark:text-white">
+              <img [src]="p.logo" [alt]="p.logoHasName ? p.name : ''" [width]="p.w" height="36" class="h-9 w-auto"
+                [class.rounded-full]="p.round" [class]="p.invertOnLight ? 'invert dark:invert-0' : ''" />
+              @if (!p.logoHasName) {
+                <span class="whitespace-nowrap font-medium">{{ p.name }}</span>
+              }
+            </a>
+          </li>
+        }
+      }
+    </ul>
+  </div>
+</section>
 <section class="bg-zinc-200 dark:bg-gray-800" id="contato">
   <div class="max-w-screen-xl px-4 pt-8 mx-auto lg:pt-16 lg:px-6">
-    <div class="max-w-screen-sm mx-auto text-center">
+    <div class="cine-reveal max-w-screen-sm mx-auto text-center">
       <h2 class="mb-4 text-3xl font-extrabold leading-tight tracking-tight text-gray-900 dark:text-white">Contato</h2>
       <p class="mb-6 font-light text-gray-500 dark:text-gray-400 md:text-lg"><strong>Quer ficar por dentro de todas as
           novidades?</strong> Entre no grupo do WhatsApp da Java Amazonas, onde a conversa acontece, ou no

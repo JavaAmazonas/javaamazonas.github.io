@@ -14,10 +14,18 @@ import { NgClass } from '@angular/common';
     ],
     templateUrl: './landing-page-inicio.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './landing-page-inicio.component.css'
+    styleUrls: ['./landing-page-inicio.component.css', './landing-page-inicio.motion.css']
 })
 export class LandingPageInicioComponent {
   /** Seção de lives do YouTube, carregada sob demanda (fora do bundle inicial da home). */
+  /** Comunidades e parceiros do marquee. Logos brancos são invertidos no tema claro. */
+  readonly partners = [
+    { name: 'NorteJS', logoHasName: false, logo: 'assets/parceiros/nortejs.svg', href: 'https://nortejs.js.org/', w: 41, round: false, invertOnLight: false },
+    { name: 'PHP Manaus', logoHasName: false, logo: 'assets/parceiros/php-manaus.png', href: 'https://phpmanaus.com.br/', w: 51, round: false, invertOnLight: true },
+    { name: 'Power BI Manaus', logoHasName: false, logo: 'assets/parceiros/power-bi-manaus.png', href: 'https://linktr.ee/powerbimanaus', w: 36, round: true, invertOnLight: false },
+    { name: 'Venturus', logo: 'assets/parceiros/venturus.svg', href: 'https://www.venturus.org.br/', w: 120, round: false, invertOnLight: true, logoHasName: true },
+  ];
+
   private readonly livesAnchor = viewChild<ElementRef<HTMLElement>>('livesAnchor');
   private readonly livesHost = viewChild('livesHost', { read: ViewContainerRef });
 
