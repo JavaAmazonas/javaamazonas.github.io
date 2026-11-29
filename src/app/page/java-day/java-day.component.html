@@ -7,15 +7,33 @@
         <img src="assets/logo-java-jugle.png" alt="" width="32" height="32" class="h-8 w-8" />
         <span class="text-sm font-medium text-(--jd-text-2)">Java Amazonas</span>
       </a>
-      <a [href]="ticketUrl" target="_blank" rel="noopener"
-        class="jd-btn inline-flex h-9 items-center rounded-lg border border-(--jd-line) bg-(--jd-raised) px-4 text-sm font-medium text-(--jd-text) hover:border-(--jd-text-2)/40">
-        Garantir ingresso
-      </a>
+
+      <!-- Desktop: links das seções com scroll-spy -->
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Seções do evento">
+        @for (n of nav; track n.id) {
+          <a [href]="'/javaday#' + n.id" (click)="goTo(n.id, $event)" [attr.aria-current]="active() === n.id ? 'location' : null"
+            class="jd-navlink jd-focus rounded-lg px-3 py-2 text-sm text-(--jd-text-2) hover:text-(--jd-text)">{{ n.label }}</a>
+        }
+        <a [href]="ticketUrl" target="_blank" rel="noopener"
+          class="jd-btn ml-3 hidden h-9 items-center rounded-lg border border-(--jd-line) bg-(--jd-raised) px-4 text-sm font-medium text-(--jd-text) hover:border-(--jd-text-2)/40 lg:inline-flex">
+          Garantir ingresso
+        </a>
+      </nav>
+
+      <!-- Celular: pílula de ícones; a barra terracota marca a seção atual -->
+      <nav class="jd-pill flex gap-1 rounded-full p-1 md:hidden" aria-label="Seções do evento">
+        @for (n of nav; track n.id) {
+          <a [href]="'/javaday#' + n.id" (click)="goTo(n.id, $event)" [attr.aria-label]="n.label" [attr.aria-current]="active() === n.id ? 'location' : null"
+            class="jd-focus relative grid h-9 w-11 place-items-center rounded-full text-(--jd-text-2)">
+            <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="n.icon" /></svg>
+          </a>
+        }
+      </nav>
     </div>
   </header>
 
   <!-- HERO -->
-  <section #hero class="overflow-hidden border-b border-(--jd-line)">
+  <section #hero id="inicio" class="overflow-hidden border-b border-(--jd-line)">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-24 lg:pt-20">
 
       <!-- Duke da comunidade: entra uma vez, o cocar brota e balança no hover -->
@@ -42,7 +60,14 @@
 
       <div class="lg:order-1">
         <p class="jd-rise text-sm text-(--jd-text-2)" style="--i: 0">
-          Java Amazonas apresenta · 1ª edição, a primeira do estado
+          <span class="sr-only">Java Amazonas apresenta a 1ª edição: uma tarde de Java moderno, IA com Java, computação quântica e carreira</span>
+          <span aria-hidden="true">1ª edição · uma tarde de
+            <span class="inline-grid overflow-hidden align-bottom text-(--jd-text)">
+              @for (w of [flipWord()]; track w) {
+                <span class="jd-flip">{{ w }}</span>
+              }
+            </span>
+          </span>
         </p>
 
         <h1 class="jd-display jd-rise mt-4 text-[56px] font-medium leading-[0.95] tracking-[-0.03em] sm:text-[80px] lg:text-[96px]" style="--i: 1">
@@ -70,11 +95,11 @@
         </p>
 
         <div class="jd-rise mt-8 flex flex-wrap items-center gap-3" style="--i: 4">
-          <a href="#ingressos"
+          <a href="/javaday#ingressos" (click)="goTo('ingressos', $event)"
             class="jd-btn inline-flex h-12 items-center rounded-lg bg-(--jd-accent) px-6 font-medium text-(--jd-ink) hover:bg-(--jd-accent-hover)">
             Garantir ingresso
           </a>
-          <a href="#trilhas"
+          <a href="/javaday#trilhas" (click)="goTo('trilhas', $event)"
             class="jd-btn inline-flex h-12 items-center rounded-lg border border-(--jd-line) px-6 font-medium text-(--jd-text) hover:bg-(--jd-raised)">
             Ver as trilhas
           </a>
@@ -150,7 +175,7 @@
   </section>
 
   <!-- PALESTRANTES -->
-  <section class="bg-(--jd-deep)">
+  <section id="palestrantes" class="scroll-mt-16 bg-(--jd-deep)">
     <div class="jd-reveal mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
@@ -232,7 +257,7 @@
       <div class="mt-12 grid max-w-4xl items-stretch gap-6 md:grid-cols-2">
 
         <!-- Ingresso + camisa (destaque) -->
-        <div class="jd-pass order-1 flex flex-col rounded-2xl border border-(--jd-accent)/50 bg-(--jd-card) md:order-2">
+        <div class="jd-pass jd-spot relative order-1 flex flex-col rounded-2xl border border-(--jd-accent)/50 bg-(--jd-card) md:order-2">
           <div class="flex h-[168px] flex-col p-6">
             <div class="flex items-center justify-between gap-4">
               <h3 class="font-medium">Ingresso + camisa oficial</h3>
@@ -260,7 +285,7 @@
         </div>
 
         <!-- Só ingresso -->
-        <div class="jd-pass order-2 flex flex-col rounded-2xl border border-(--jd-line) bg-(--jd-card) md:order-1">
+        <div class="jd-pass jd-spot relative order-2 flex flex-col rounded-2xl border border-(--jd-line) bg-(--jd-card) md:order-1">
           <div class="flex h-[168px] flex-col p-6">
             <h3 class="font-medium">Ingresso</h3>
             <div class="mt-auto flex items-baseline gap-2">
@@ -296,7 +321,7 @@
   </section>
 
   <!-- FAQ -->
-  <section class="border-t border-(--jd-line)">
+  <section id="duvidas" class="scroll-mt-16 border-t border-(--jd-line)">
     <div class="jd-reveal mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-24">
       <h2 class="jd-display text-3xl font-medium tracking-[-0.02em] sm:text-4xl">Perguntas frequentes</h2>
       <div class="divide-y divide-(--jd-line) border-y border-(--jd-line)">

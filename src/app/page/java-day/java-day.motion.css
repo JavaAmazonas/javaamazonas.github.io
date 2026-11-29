@@ -1,0 +1,100 @@
+/*
+ * Navegação e motion do Java Day, separados dos tokens e do layout
+ * (java-day.component.css). Continua encapsulado no componente.
+ * Padrões adaptados do site do Fábio Brasileiro (pílula de navegação no
+ * celular, borda que segue o cursor, palavra que gira), com os tokens do Java Day.
+ */
+
+/* Links do header: a seção atual ganha cor e uma barra terracota embaixo */
+.jd-navlink {
+  position: relative;
+  transition: color 150ms var(--jd-ease);
+}
+
+.jd-navlink[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--jd-accent);
+}
+
+.jd-navlink[aria-current],
+.jd-pill a[aria-current] {
+  color: var(--jd-text);
+}
+
+/* Pílula do celular, de vidro discreto sobre o header */
+.jd-pill {
+  background: color-mix(in srgb, var(--jd-card) 72%, transparent);
+  border: 1px solid var(--jd-line);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+.jd-pill a {
+  transition: background-color 200ms, color 200ms;
+}
+
+.jd-pill a[aria-current] {
+  background: color-mix(in srgb, var(--jd-text) 8%, transparent);
+}
+
+.jd-pill a[aria-current]::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 20px;
+  height: 3px;
+  margin-left: -10px;
+  border-radius: 3px 3px 0 0;
+  background: var(--jd-accent);
+}
+
+/* Palavra do hero que gira entre as trilhas */
+.jd-flip {
+  display: inline-block;
+  animation: jd-flip 500ms var(--jd-ease) both;
+}
+
+@keyframes jd-flip {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+}
+
+/* Borda dos ingressos acende onde o cursor está */
+.jd-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(240px circle at var(--sx, 50%) var(--sy, 0%), var(--jd-accent), transparent 70%);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 250ms var(--jd-ease);
+}
+
+@media (hover: hover) {
+  .jd-spot:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jd-flip {
+    animation: none;
+  }
+
+  .jd-spot::after {
+    display: none;
+  }
+}

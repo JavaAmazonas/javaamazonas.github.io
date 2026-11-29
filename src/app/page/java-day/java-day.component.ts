@@ -28,7 +28,7 @@ const DISPLAY_FONT_URL =
   selector: 'app-java-day',
   imports: [RouterLink],
   templateUrl: './java-day.component.html',
-  styleUrl: './java-day.component.css',
+  styleUrls: ['./java-day.component.css', './java-day.motion.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class JavaDayComponent {
@@ -40,6 +40,20 @@ export class JavaDayComponent {
   readonly countdown = signal<Countdown>(this.computeCountdown());
   readonly started = signal(Date.now() >= this.eventStart);
   readonly openFaq = signal<number | null>(null);
+
+  /** Seções da navegação (header no desktop, pílula no celular). Ícones: lucide. */
+  readonly nav = [
+    { id: 'trilhas', label: 'Trilhas', icon: 'm12 2 9 5-9 5-9-5z M3 12l9 5 9-5 M3 17l9 5 9-5' },
+    { id: 'palestrantes', label: 'Palestrantes', icon: 'M12 19v3 M19 10v2a7 7 0 0 1-14 0v-2 M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z' },
+    { id: 'ingressos', label: 'Ingressos', icon: 'M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z M13 5v2 M13 17v2 M13 11v2' },
+    { id: 'duvidas', label: 'Dúvidas', icon: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3 M12 17h.01' },
+  ];
+  readonly active = signal<string | null>(null);
+
+  /** Palavra do hero que gira entre as trilhas. */
+  private readonly flipWords = ['Java moderno', 'IA com Java', 'computação quântica', 'carreira'];
+  private readonly flipIndex = signal(0);
+  readonly flipWord = () => this.flipWords[this.flipIndex() % this.flipWords.length];
 
   private readonly hero = viewChild<ElementRef<HTMLElement>>('hero');
   private readonly doc = inject(DOCUMENT);
@@ -104,7 +118,68 @@ export class JavaDayComponent {
     }, 1000);
     this.destroyRef.onDestroy(() => clearInterval(id));
 
-    afterNextRender(() => this.followPointer());
+    afterNextRender(() => {
+      this.followPointer();
+      this.spotlight();
+      this.watchSections();
+      if (!this.reducedMotion()) {
+        const flip = setInterval(() => this.flipIndex.update((i) => i + 1), 2600);
+        this.destroyRef.onDestroy(() => clearInterval(flip));
+      }
+    });
+  }
+
+  /**
+   * Rolagem dentro da página. Com <base href="/">, um href="#secao" leva para a
+   * home (/#secao); por isso o link aponta para /javaday#secao e o clique rola aqui.
+   */
+  goTo(id: string, event: Event): void {
+    const target = this.doc.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: this.reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    this.doc.defaultView?.history.replaceState(null, '', this.doc.location.pathname + '#' + id);
+  }
+
+  private reducedMotion(): boolean {
+    return !!this.doc.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /** Scroll-spy: marca a seção que está no meio da tela. */
+  private watchSections(): void {
+    const win = this.doc.defaultView;
+    if (!win || !('IntersectionObserver' in win)) return;
+    const ids = ['inicio', ...this.nav.map((n) => n.id)];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) this.active.set(entry.target.id === 'inicio' ? null : entry.target.id);
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    ids.forEach((id) => {
+      const el = this.doc.getElementById(id);
+      if (el) io.observe(el);
+    });
+    this.destroyRef.onDestroy(() => io.disconnect());
+  }
+
+  /** Passa a posição do cursor para a borda dos ingressos (.jd-spot). */
+  private spotlight(): void {
+    const win = this.doc.defaultView;
+    if (!win || !win.matchMedia('(hover: hover) and (pointer: fine)').matches || this.reducedMotion()) return;
+    this.zone.runOutsideAngular(() => {
+      const move = (event: PointerEvent) => {
+        const card = (event.target as Element | null)?.closest?.('.jd-spot') as HTMLElement | null;
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--sx', event.clientX - rect.left + 'px');
+        card.style.setProperty('--sy', event.clientY - rect.top + 'px');
+      };
+      this.doc.addEventListener('pointermove', move, { passive: true });
+      this.destroyRef.onDestroy(() => this.doc.removeEventListener('pointermove', move));
+    });
   }
 
   toggleFaq(index: number): void {
@@ -125,7 +200,7 @@ export class JavaDayComponent {
     const win = this.doc.defaultView;
     if (!el || !win) return;
     if (!win.matchMedia('(pointer: fine)').matches) return;
-    if (win.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (this.reducedMotion()) return;
 
     this.zone.runOutsideAngular(() => {
       let targetX = 0;
