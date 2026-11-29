@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, OnInit, output, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnInit, output, Output, ChangeDetectionStrategy, DestroyRef, ViewContainerRef, afterNextRender, inject, viewChild } from '@angular/core';
 import { HeaderLandingPageComponent } from '../header-landing-page/header-landing-page.component';
 import { FooterComponent } from '../footer/footer.component';
 import { SliderEventComponent } from '../slider-event/slider-event.component';
@@ -17,6 +17,10 @@ import { NgClass } from '@angular/common';
     styleUrl: './landing-page-inicio.component.css'
 })
 export class LandingPageInicioComponent {
+  /** Seção de lives do YouTube, carregada sob demanda (fora do bundle inicial da home). */
+  private readonly livesAnchor = viewChild<ElementRef<HTMLElement>>('livesAnchor');
+  private readonly livesHost = viewChild('livesHost', { read: ViewContainerRef });
+
   isOpen1 = false;
   isOpen2 = false;
   isOpen3 = false;
@@ -48,6 +52,21 @@ export class LandingPageInicioComponent {
 
   constructor(private el: ElementRef) {
     console.log(this.theme);
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const anchor = this.livesAnchor()?.nativeElement;
+      if (!anchor) return;
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          io.disconnect();
+          import('../lives-youtube/lives-youtube.component').then((m) => this.livesHost()?.createComponent(m.LivesYoutubeComponent));
+        },
+        { rootMargin: '600px 0px' },
+      );
+      io.observe(anchor);
+      destroyRef.onDestroy(() => io.disconnect());
+    });
   }
 
   // Método para lidar com o clique no link
