@@ -1,11 +1,11 @@
-<div class="jd-themed min-h-screen bg-(--jd-bg) pb-24 text-(--jd-text) antialiased lg:pb-0">
+<div class="min-h-screen bg-(--jd-bg) pb-24 text-(--jd-text) antialiased lg:pb-0">
 
   <!-- Barra superior -->
   <header class="sticky top-0 z-30 border-b border-(--jd-line) bg-(--jd-bg)/90 backdrop-blur">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
       <a routerLink="/" class="jd-focus flex items-center gap-3 rounded-lg" aria-label="Voltar para Java Amazonas">
         <img src="assets/logo-java-jugle.png" alt="" width="32" height="32" class="h-8 w-8" />
-        <span class="hidden text-sm font-medium text-(--jd-text-2) sm:inline">Java Amazonas</span>
+        <span class="text-sm font-medium text-(--jd-text-2)">Java Amazonas</span>
       </a>
 
       <!-- Desktop: links das seções com scroll-spy -->
@@ -14,14 +14,6 @@
           <a [href]="'/javaday#' + n.id" (click)="goTo(n.id, $event)" [attr.aria-current]="active() === n.id ? 'location' : null"
             class="jd-navlink jd-focus rounded-lg px-3 py-2 text-sm text-(--jd-text-2) hover:text-(--jd-text)">{{ n.label }}</a>
         }
-        <span class="ml-2"><button type="button" (click)="toggleTheme()" [attr.aria-label]="theme() === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'"
-            class="jd-btn jd-focus grid h-9 w-9 shrink-0 place-items-center rounded-full border border-(--jd-line) text-(--jd-text-2) hover:text-(--jd-text)">
-            @if (theme() === 'dark') {
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2 M12 20v2 m-7.07-14.93 1.41 1.41 m11.32 11.32 1.41 1.41 M2 12h2 M20 12h2 m-14.93 7.07 1.41-1.41 m11.32-11.32 1.41-1.41" /></svg>
-            } @else {
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
-            }
-          </button></span>
         <a [href]="ticketUrl" target="_blank" rel="noopener"
           class="jd-btn ml-3 hidden h-9 items-center rounded-lg border border-(--jd-line) bg-(--jd-raised) px-4 text-sm font-medium text-(--jd-text) hover:border-(--jd-text-2)/40 lg:inline-flex">
           Garantir ingresso
@@ -29,24 +21,14 @@
       </nav>
 
       <!-- Celular: pílula de ícones; a barra terracota marca a seção atual -->
-      <div class="flex items-center gap-2 md:hidden">
-      <nav class="jd-pill flex gap-1 rounded-full p-1" aria-label="Seções do evento">
+      <nav class="jd-pill flex gap-1 rounded-full p-1 md:hidden" aria-label="Seções do evento">
         @for (n of nav; track n.id) {
           <a [href]="'/javaday#' + n.id" (click)="goTo(n.id, $event)" [attr.aria-label]="n.label" [attr.aria-current]="active() === n.id ? 'location' : null"
-            class="jd-focus relative grid h-9 w-10 place-items-center rounded-full text-(--jd-text-2)">
+            class="jd-focus relative grid h-9 w-11 place-items-center rounded-full text-(--jd-text-2)">
             <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="n.icon" /></svg>
           </a>
         }
       </nav>
-      <button type="button" (click)="toggleTheme()" [attr.aria-label]="theme() === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'"
-          class="jd-btn jd-focus grid h-9 w-9 shrink-0 place-items-center rounded-full border border-(--jd-line) text-(--jd-text-2) hover:text-(--jd-text)">
-          @if (theme() === 'dark') {
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2 M12 20v2 m-7.07-14.93 1.41 1.41 m11.32 11.32 1.41 1.41 M2 12h2 M20 12h2 m-14.93 7.07 1.41-1.41 m11.32-11.32 1.41-1.41" /></svg>
-          } @else {
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
-          }
-        </button>
-      </div>
     </div>
   </header>
 
@@ -252,7 +234,7 @@
         <div class="flex flex-col gap-4 bg-(--jd-card) p-6">
           <span class="text-sm text-(--jd-muted)">Local</span>
           <a href="https://www.venturus.org.br/" target="_blank" rel="noopener" class="jd-focus self-start rounded opacity-85 transition-opacity hover:opacity-100">
-            <img [src]="theme() === 'light' ? 'assets/parceiros/venturus-dark.svg' : 'assets/parceiros/venturus.svg'" alt="Venturus Centro de Inovação Tecnológica" width="120" height="36" class="h-9 w-auto" />
+            <img src="assets/parceiros/venturus.svg" alt="Venturus Centro de Inovação Tecnológica" width="120" height="36" class="h-9 w-auto" />
           </a>
         </div>
         <div class="flex flex-col gap-4 bg-(--jd-card) p-6 sm:col-span-2">
@@ -261,7 +243,7 @@
             @for (c of partners; track c.name) {
               <li>
                 <a [href]="c.href" target="_blank" rel="noopener" class="jd-focus group flex h-9 items-center gap-3 rounded">
-                  <img [src]="theme() === 'light' && c.logoLight ? c.logoLight : c.logo" alt="" [width]="c.w" [height]="c.h" class="h-9 w-auto" [class.rounded-full]="c.round" />
+                  <img [src]="c.logo" alt="" [width]="c.w" [height]="c.h" class="h-9 w-auto" [class.rounded-full]="c.round" />
                   <span class="font-medium transition-colors group-hover:text-(--jd-accent)">{{ c.name }}</span>
                 </a>
               </li>

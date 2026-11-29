@@ -40,9 +40,12 @@ export class ButtonToggleDarkLightComponent implements OnInit{
 
   themeCheck() {
     if (this.userTheme === 'dark' || (!this.userTheme && this.systemTheme)) {
+      this.renderer.removeClass(document.documentElement, 'light');
       this.renderer.addClass(document.documentElement, 'dark');
       if (this.moonIcon) this.renderer.addClass(this.moonIcon, 'display-none');
     } else {
+      // index.html começa com class="dark"; sem remover, o tema claro nunca aparecia.
+      this.renderer.removeClass(document.documentElement, 'dark');
       this.renderer.addClass(document.documentElement, 'light');
       if (this.sunIcon) this.renderer.addClass(this.sunIcon, 'display-none');
     }

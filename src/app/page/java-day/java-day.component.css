@@ -1,6 +1,6 @@
 /*
  * Estilos do Java Day, isolados neste componente (ViewEncapsulation padrão).
- * As cores dos dois temas ficam em java-day.theme.css; nada aqui vaza para o resto do site.
+ * As cores (paleta Floresta) ficam em java-day.theme.css; nada aqui vaza para o resto do site.
  * Direção visual baseada no unslop de Damir Sokolovsky (@heydamir), CC BY 4.0.
  */
 :host {
