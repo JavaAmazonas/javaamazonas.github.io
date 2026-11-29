@@ -23,8 +23,9 @@ interface Countdown {
   selector: 'app-java-day',
   imports: [RouterLink],
   templateUrl: './java-day.component.html',
-  styleUrls: ['./java-day.component.css', './java-day.motion.css'],
+  styleUrls: ['./java-day.theme.css', './java-day.component.css', './java-day.motion.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[attr.data-theme]': 'theme()' },
 })
 export class JavaDayComponent {
   readonly ticketUrl = 'https://www.sympla.com.br/evento/java-day-amazonas-2027-1-edicao/3554831';
@@ -44,6 +45,13 @@ export class JavaDayComponent {
     { id: 'duvidas', label: 'Dúvidas', icon: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3 M12 17h.01' },
   ];
   readonly active = signal<string | null>(null);
+
+  /**
+   * Tema: escuro (Rio Negro) ou claro (Encontro das Águas). Mesma lógica do toggle
+   * da home: vale a escolha salva em localStorage "theme"; sem escolha, segue o navegador.
+   */
+  readonly theme = signal<'dark' | 'light'>('dark');
+  private themeChosen = false;
 
   /** Palavra do hero que gira entre as trilhas. */
   private readonly flipWords = ['Java moderno', 'IA com Java', 'computação quântica', 'carreira'];
@@ -65,7 +73,7 @@ export class JavaDayComponent {
   /** Comunidades parceiras (logos em src/assets/parceiros). */
   readonly partners = [
     { name: 'NorteJS', logo: 'assets/parceiros/nortejs.svg', href: 'https://nortejs.js.org/', w: 41, h: 36, round: false },
-    { name: 'PHP Manaus', logo: 'assets/parceiros/php-manaus.png', href: 'https://phpmanaus.com.br/', w: 51, h: 36, round: false },
+    { name: 'PHP Manaus', logo: 'assets/parceiros/php-manaus.png', logoLight: 'assets/parceiros/php-manaus-dark.png', href: 'https://phpmanaus.com.br/', w: 51, h: 36, round: false },
     { name: 'Power BI Manaus', logo: 'assets/parceiros/power-bi-manaus.png', href: 'https://linktr.ee/powerbimanaus', w: 36, h: 36, round: true },
   ];
 
@@ -112,6 +120,8 @@ export class JavaDayComponent {
   ];
 
   constructor() {
+    this.initTheme();
+
     const id = setInterval(() => {
       this.countdown.set(this.computeCountdown());
       this.started.set(Date.now() >= this.eventStart);
@@ -139,6 +149,44 @@ export class JavaDayComponent {
     event.preventDefault();
     target.scrollIntoView({ behavior: this.reducedMotion() ? 'auto' : 'smooth', block: 'start' });
     this.doc.defaultView?.history.replaceState(null, '', this.doc.location.pathname + '#' + id);
+  }
+
+  toggleTheme(): void {
+    const next = this.theme() === 'dark' ? 'light' : 'dark';
+    this.theme.set(next);
+    this.themeChosen = true;
+    try {
+      this.doc.defaultView?.localStorage.setItem('theme', next);
+    } catch {
+      // Sem localStorage (modo privado): a escolha vale só nesta visita.
+    }
+    // Mantém o <html> igual ao da home, para a escolha valer ao voltar para lá.
+    const root = this.doc.documentElement;
+    root.classList.toggle('dark', next === 'dark');
+    root.classList.toggle('light', next === 'light');
+  }
+
+  private initTheme(): void {
+    const win = this.doc.defaultView;
+    if (!win) return;
+    let saved: string | null = null;
+    try {
+      saved = win.localStorage.getItem('theme');
+    } catch {
+      saved = null;
+    }
+    const system = win.matchMedia('(prefers-color-scheme: dark)');
+    if (saved === 'dark' || saved === 'light') {
+      this.theme.set(saved);
+      this.themeChosen = true;
+    } else {
+      this.theme.set(system.matches ? 'dark' : 'light');
+    }
+    const follow = (event: MediaQueryListEvent) => {
+      if (!this.themeChosen) this.theme.set(event.matches ? 'dark' : 'light');
+    };
+    system.addEventListener('change', follow);
+    this.destroyRef.onDestroy(() => system.removeEventListener('change', follow));
   }
 
   private reducedMotion(): boolean {

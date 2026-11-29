@@ -1,21 +1,9 @@
 /*
  * Estilos do Java Day, isolados neste componente (ViewEncapsulation padrão).
- * Os tokens ficam no :host, então nada aqui vaza para o resto do site.
+ * As cores dos dois temas ficam em java-day.theme.css; nada aqui vaza para o resto do site.
  * Direção visual baseada no unslop de Damir Sokolovsky (@heydamir), CC BY 4.0.
  */
 :host {
-  --jd-deep: #08090c;
-  --jd-bg: #0d0f13;
-  --jd-card: #14171d;
-  --jd-raised: #1c2028;
-  --jd-line: rgb(236 238 242 / 0.08);
-  --jd-text: #eceef2;
-  --jd-text-2: #a4a9b4;
-  --jd-muted: #868c98;
-  --jd-accent: #e8843f;
-  --jd-accent-hover: #f09a5c;
-  --jd-leaf: #7cc46a;
-  --jd-ink: #14100c;
   --jd-ease: cubic-bezier(0.22, 1, 0.36, 1);
   display: block;
 }
