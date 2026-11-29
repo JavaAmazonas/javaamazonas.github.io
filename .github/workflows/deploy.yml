@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # Republica toda segunda para a home pegar as lives novas do YouTube.
+  schedule:
+    - cron: '17 12 * * 1'
 
 permissions:
   contents: read
@@ -33,6 +36,10 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # Atualiza a lista de lives da home a partir do RSS do canal no YouTube.
+      - name: Update YouTube lives
+        run: npm run update:lives
 
       - name: Build (production)
         run: npm run build -- --configuration production

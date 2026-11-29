@@ -1,0 +1,138 @@
+/*
+ * Camada cinematográfica da home: "Encontro das Águas".
+ * Só CSS (transform/opacity): entrada do hero, ondas dos dois rios ligadas
+ * à rolagem, revelação das seções e o marquee das comunidades parceiras.
+ * Tudo desliga com prefers-reduced-motion.
+ */
+:host {
+  --cine-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  display: block;
+}
+
+/* Título sobe de dentro de uma máscara, linha por linha */
+.cine-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.cine-line > span {
+  display: block;
+  animation: cine-up 900ms var(--cine-ease) both;
+  animation-delay: calc(var(--d, 0) * 120ms + 150ms);
+}
+
+.cine-fade {
+  animation: cine-fade 700ms var(--cine-ease) both;
+  animation-delay: calc(var(--d, 0) * 120ms + 150ms);
+}
+
+.cine-duke {
+  animation: cine-duke 1100ms var(--cine-ease) 300ms both;
+}
+
+/* As duas águas: escura (Rio Negro) e barrenta (Solimões) */
+.cine-water {
+  width: 200%;
+}
+
+.cine-marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.cine-track {
+  display: flex;
+  width: max-content;
+  animation: cine-marquee 45s linear infinite;
+}
+
+.cine-marquee:hover .cine-track,
+.cine-marquee:focus-within .cine-track {
+  animation-play-state: paused;
+}
+
+@supports (animation-timeline: view()) {
+  .cine-depth {
+    animation: cine-depth linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+
+  .cine-water-a,
+  .cine-water-b {
+    animation: cine-river linear both;
+    animation-timeline: scroll(root);
+  }
+
+  .cine-water-b {
+    animation-direction: reverse;
+  }
+
+  .cine-reveal {
+    animation: cine-fade linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i, 0) * 6%) entry calc(40% + var(--i, 0) * 6%);
+  }
+}
+
+@keyframes cine-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes cine-fade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes cine-duke {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.92);
+  }
+}
+
+@keyframes cine-depth {
+  to {
+    opacity: 0.2;
+    transform: translateY(-16%) scale(0.9);
+  }
+}
+
+@keyframes cine-river {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@keyframes cine-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cine-line > span,
+  .cine-fade,
+  .cine-duke,
+  .cine-depth,
+  .cine-water-a,
+  .cine-water-b,
+  .cine-reveal {
+    animation: none;
+  }
+
+  .cine-track {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    animation: none;
+  }
+
+  .cine-dup {
+    display: none;
+  }
+}

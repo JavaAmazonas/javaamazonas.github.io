@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { SliderEventComponent } from './slider-event.component';
 
@@ -8,7 +9,8 @@ describe('SliderEventComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SliderEventComponent]
+      imports: [SliderEventComponent],
+      providers: [provideRouter([])],
     })
     .compileComponents();
     
@@ -19,5 +21,9 @@ describe('SliderEventComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should list the Java Day first, linking to its page', () => {
+    expect(component.events[0].route).toBe('/javaday');
   });
 });

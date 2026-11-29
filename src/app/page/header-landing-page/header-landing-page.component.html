@@ -1,7 +1,8 @@
-<header class="fixed w-full backdrop-blur z-10">
-  <nav class="bg-zinc-300 opacity-85 border-gray-200 py-2.5 dark:bg-gray-900">
+<header class="fixed w-full z-10">
+  <!-- Header de vidro: o conteúdo passa por trás, desfocado; o texto continua 100% opaco -->
+  <nav class="border-b border-gray-900/5 bg-zinc-300/70 py-2.5 backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-gray-900/70">
     <div class="flex flex-wrap items-center justify-between max-w-screen-xl px-4 mx-auto">
-      <a href="#" class="flex items-center">
+      <a href="#" class="flex items-center" aria-label="Java Amazonas, voltar ao início">
         <img src="../assets/logo-java-jugle.png" class="h-6 mr-3 sm:h-9 disabled-logo" alt="Java juble Logo" />
       </a>
       <div class="flex items-center lg:order-2">
@@ -34,30 +35,30 @@
         <ul class="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
           <li>
             <a (click)="inicio()"
-              [ngClass]="activeLink === 'inicio' ? 'max-lg:bg-green-700 text-white lg:text-green-700 dark:text-white ':' max-lg:hover:bg-gray-200 hover:text-gray-950  dark:text-gray-400  max-lg:dark:hover:bg-gray-700'"
-              class="nav-link block cursor-pointer py-2 pl-3 pr-4 text-whiterounded text-gray-700 lg:bg-transparent  lg:p-0 dark:hover:text-white"
+              [ngClass]="activeLink === 'inicio' ? 'max-lg:bg-green-700 text-white lg:text-green-800 dark:text-white ':' max-lg:hover:bg-gray-200 hover:text-gray-950  dark:text-gray-400  max-lg:dark:hover:bg-gray-700'"
+              class="nav-link block cursor-pointer py-2 pl-3 pr-4 rounded text-gray-700 lg:bg-transparent  lg:p-0 dark:hover:text-white"
               aria-current="page">Início</a>
           </li>
           <li>
             <a (click)="porqueJava()"
-              [ngClass]="activeLink === 'porqueJava' ? ' max-lg:bg-green-700 text-white lg:text-green-700 dark:text-white ':'  hover:bg-gray-200 hover:text-gray-950  dark:text-gray-400  dark:hover:bg-gray-700'"
+              [ngClass]="activeLink === 'porqueJava' ? ' max-lg:bg-green-700 text-white lg:text-green-800 dark:text-white ':'  hover:bg-gray-200 hover:text-gray-950  dark:text-gray-400  dark:hover:bg-gray-700'"
               class="nav-link block cursor-pointer  py-2 pl-3 pr-4  border-b border-gray-100  lg:hover:bg-transparent lg:border-0 lg:hover:text-green-700 lg:p-0 dark:text-gray-400  text-gray-700  dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Por
               que Java?</a>
           </li>
           <li>
             <a (click)="sobre()"
-              [ngClass]="activeLink === 'sobre' ?  'max-lg:bg-green-700 text-white lg:text-green-700 dark:text-white ':'  hover:bg-gray-200 hover:text-gray-950  dark:text-gray-400  dark:hover:bg-gray-700'"
+              [ngClass]="activeLink === 'sobre' ?  'max-lg:bg-green-700 text-white lg:text-green-800 dark:text-white ':'  hover:bg-gray-200 hover:text-gray-950  dark:text-gray-400  dark:hover:bg-gray-700'"
               class="nav-link block cursor-pointer  py-2 pl-3 pr-4  border-b border-gray-100  lg:hover:bg-transparent lg:border-0 lg:hover:text-green-700 lg:p-0 dark:text-gray-400  text-gray-700  dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Sobre
               a comunidade</a>
           </li>
           <li>
             <a (click)="evento()"
-              [ngClass]="activeLink === 'evento' ? 'max-lg:bg-green-700 text-white lg:text-green-700 dark:text-white ':'  hover:bg-gray-200 hover:text-gray-950  dark:text-gray-400  dark:hover:bg-gray-700'"
+              [ngClass]="activeLink === 'evento' ? 'max-lg:bg-green-700 text-white lg:text-green-800 dark:text-white ':'  hover:bg-gray-200 hover:text-gray-950  dark:text-gray-400  dark:hover:bg-gray-700'"
               class="nav-link block cursor-pointer  py-2 pl-3 pr-4  border-b border-gray-100  lg:hover:bg-transparent lg:border-0 lg:hover:text-green-700 lg:p-0 dark:text-gray-400  text-gray-700  dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Eventos</a>
           </li>
           <li>
             <a (click)="contato()"
-              [ngClass]="activeLink === 'contato' ? ' max-lg:bg-green-700 text-white lg:text-green-700 dark:text-white ':'  hover:bg-gray-200 hover:text-gray-950  dark:text-gray-400  dark:hover:bg-gray-700'"
+              [ngClass]="activeLink === 'contato' ? ' max-lg:bg-green-700 text-white lg:text-green-800 dark:text-white ':'  hover:bg-gray-200 hover:text-gray-950  dark:text-gray-400  dark:hover:bg-gray-700'"
               class="nav-link block cursor-pointer  py-2 pl-3 pr-4  border-b border-gray-100  lg:hover:bg-transparent lg:border-0 lg:hover:text-green-700 lg:p-0 dark:text-gray-400  text-gray-700  dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Contato</a>
           </li>
           <!-- <li>

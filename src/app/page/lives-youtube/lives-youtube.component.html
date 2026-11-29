@@ -1,0 +1,65 @@
+<div class="mt-16 border-t border-gray-300 pt-12 dark:border-gray-700 lg:mt-24 lg:pt-16">
+  <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h3 class="text-2xl font-semibold text-gray-900 dark:text-white">Lives no YouTube</h3>
+      <p class="mt-2 max-w-xl text-gray-700 dark:text-gray-400">
+        Palestras ao vivo com gente da comunidade e convidados. Todas ficam gravadas no canal.
+      </p>
+    </div>
+    <a [href]="channelUrl" target="_blank" rel="noopener"
+      class="inline-flex h-11 shrink-0 items-center justify-center gap-2 self-start rounded-lg bg-red-700 px-5 text-sm font-medium text-white transition-colors hover:bg-red-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300 sm:self-auto">
+      <svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z" /></svg>
+      Inscrever-se no canal
+    </a>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    <!-- A primeira live do canal, em destaque -->
+    <article class="overflow-hidden rounded-2xl border border-gray-300 bg-white dark:border-gray-700 dark:bg-gray-900">
+      <a [href]="first.url" target="_blank" rel="noopener" class="group block focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300">
+        <div class="relative">
+          <img [src]="firstImage.src" [alt]="firstImage.alt" loading="lazy" width="1200" height="538" class="aspect-video w-full object-cover" />
+          <span class="absolute inset-0 grid place-items-center" aria-hidden="true">
+            <span class="grid h-12 w-12 place-items-center rounded-full bg-gray-900 text-white">
+              <svg class="ml-1 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.98-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" /></svg>
+            </span>
+          </span>
+        </div>
+        <div class="p-6">
+          <p class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+            <span class="h-2 w-2 rounded-full bg-red-700" aria-hidden="true"></span>A primeira live do canal · {{ firstDate }}
+          </p>
+          <h4 class="mt-2 text-xl font-semibold text-gray-900 group-hover:underline group-hover:underline-offset-4 dark:text-white">{{ first.topic }}</h4>
+          @if (first.speaker) {
+            <p class="mt-1 text-gray-700 dark:text-gray-400">com {{ first.speaker }}</p>
+          }
+        </div>
+      </a>
+    </article>
+
+    <!-- As mais recentes -->
+    <div class="flex flex-col">
+      <p class="mb-3 text-sm text-gray-600 dark:text-gray-400">Mais recentes</p>
+      <ul class="border-t border-gray-300 dark:border-gray-700">
+        @for (live of recent; track live.id) {
+          <li>
+            <a [href]="live.url" target="_blank" rel="noopener"
+              class="group flex gap-4 border-b border-gray-300 py-3 dark:border-gray-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300">
+              <img [src]="live.thumb" alt="" loading="lazy" width="320" height="180" class="aspect-video w-32 shrink-0 rounded-lg object-cover" />
+              <span class="min-w-0">
+                <span class="line-clamp-2 font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4 dark:text-white">{{ live.topic }}</span>
+                <span class="mt-1 block text-sm text-gray-600 dark:text-gray-400">
+                  @if (live.speaker) { {{ live.speaker }} · }{{ live.date }}
+                </span>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+      <a [href]="streamsUrl" target="_blank" rel="noopener"
+        class="mt-4 self-start rounded text-sm font-medium text-gray-900 underline underline-offset-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300 dark:text-white">
+        Ver todas as {{ total }} lives no YouTube
+      </a>
+    </div>
+  </div>
+</div>

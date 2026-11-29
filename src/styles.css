@@ -2,6 +2,36 @@
 @config "../tailwind.config.js";
 @import "tailwindcss";
 
+/*
+ * Paleta da home: "Rio Negro" no tema escuro e "Encontro das Águas" no claro.
+ * Em vez de reescrever as classes do template, a escala gray/zinc do Tailwind
+ * vai da areia do Solimões (claro) à água escura do Rio Negro (escuro).
+ * A página do Java Day não usa gray/zinc; ela tem os próprios tokens.
+ */
+@theme {
+  --color-gray-50: #f7f4ee;
+  --color-gray-100: #efe9df;
+  --color-gray-200: #e1d9cb;
+  --color-gray-300: #cbc3b5;
+  --color-gray-400: #a4a9b4;
+  --color-gray-500: #5e636e;
+  --color-gray-600: #4d525c;
+  --color-gray-700: #2a2f38;
+  --color-gray-800: #14171d;
+  --color-gray-900: #0d0f13;
+  --color-gray-950: #08090c;
+
+  --color-zinc-100: #fdfbf7;
+  --color-zinc-200: #faf7f1;
+  --color-zinc-300: #f4efe6;
+  --color-zinc-400: #cbc3b5;
+  --color-zinc-500: #7b7266;
+  --color-zinc-600: #4d525c;
+  --color-zinc-700: #2a2f38;
+  --color-zinc-800: #14171d;
+  --color-zinc-900: #0d0f13;
+}
+
 .display-none {
   @apply hidden;
 }
