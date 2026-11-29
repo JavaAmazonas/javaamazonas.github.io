@@ -15,7 +15,6 @@
   --jd-accent: #e0803f;
   --jd-accent-hover: #ea9258;
   --jd-leaf: #7cc46a;
-  --jd-disc: #e6f2cf;
   --jd-ink: #1d1a14;
   --jd-ease: cubic-bezier(0.22, 1, 0.36, 1);
   display: block;
@@ -27,14 +26,8 @@
 
 /* Duke da comunidade sobre o disco do logo redondo. O cocar é a mesma imagem
    recortada no topo: brota uma vez ao carregar e balança no hover. */
-.jd-disc {
-  background: var(--jd-disc);
-  animation: jd-rise 600ms var(--jd-ease) both;
-}
-
 .jd-duke-body {
   clip-path: inset(27.5% 0 0 0);
-  animation: jd-rise 640ms var(--jd-ease) 120ms both;
 }
 
 .jd-leaves,
@@ -105,6 +98,12 @@
     animation-timeline: view();
     animation-range: entry 0% entry 35%;
   }
+
+  .jd-item {
+    animation: jd-rise linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i, 0) * 6%) entry calc(40% + var(--i, 0) * 6%);
+  }
 }
 
 @keyframes jd-rise {
@@ -117,8 +116,7 @@
 @media (prefers-reduced-motion: reduce) {
   .jd-rise,
   .jd-reveal,
-  .jd-disc,
-  .jd-duke-body,
+  .jd-item,
   .jd-duke-leaves,
   .jd-mascot:hover .jd-leaves {
     animation: none;

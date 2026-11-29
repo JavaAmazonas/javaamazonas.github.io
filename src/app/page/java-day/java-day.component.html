@@ -15,14 +15,25 @@
   </header>
 
   <!-- HERO -->
-  <section class="overflow-hidden border-b border-(--jd-line)">
+  <section #hero class="overflow-hidden border-b border-(--jd-line)">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-24 lg:pt-20">
 
       <!-- Duke da comunidade: entra uma vez, o cocar brota e balança no hover -->
-      <div class="jd-mascot relative mx-auto w-60 sm:w-72 lg:order-2 lg:w-full lg:max-w-[420px]">
-        <div class="jd-disc absolute inset-[4%] rounded-full" aria-hidden="true"></div>
-        <div class="jd-duke relative" role="img" aria-label="Duke, mascote do Java, com cocar de folhas: o logo da comunidade Java Amazonas">
-          <img src="assets/java_AM_no_sides.png" alt="" width="640" height="661" class="jd-duke-body block w-full" fetchpriority="high" />
+      <!-- Duke da comunidade sobre anéis de árvore. Entra uma vez, o cocar brota,
+           e no desktop as camadas seguem o cursor em X/Y com profundidades diferentes. -->
+      <div class="jd-mascot relative mx-auto grid aspect-square w-72 place-items-center sm:w-80 lg:order-2 lg:w-full lg:max-w-[460px]">
+        <svg class="jd-rings absolute inset-0 h-full w-full text-(--jd-text)" viewBox="0 0 400 400" fill="none" aria-hidden="true"
+          style="transform: translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -10px), 0)">
+          <circle class="jd-rise" style="--i: 0" cx="200" cy="200" r="198" stroke="currentColor" stroke-opacity="0.06" />
+          <circle class="jd-rise" style="--i: 1" cx="200" cy="200" r="166" stroke="currentColor" stroke-opacity="0.08" />
+          <circle class="jd-rise" style="--i: 2" cx="200" cy="200" r="134" fill="currentColor" fill-opacity="0.05" stroke="var(--jd-accent)" stroke-opacity="0.55" stroke-dasharray="2 9" stroke-linecap="round" />
+          <circle class="jd-rise" style="--i: 3" cx="200" cy="200" r="102" stroke="currentColor" stroke-opacity="0.1" />
+        </svg>
+        <span class="jd-rise absolute bottom-[9%] h-6 w-1/2 rounded-[50%] bg-black/50 blur-md" aria-hidden="true"
+          style="--i: 2; transform: translate3d(calc(var(--mx, 0) * 6px), 0, 0)"></span>
+        <div class="jd-duke relative w-[78%]" role="img" aria-label="Duke, mascote do Java, com cocar de folhas: o logo da comunidade Java Amazonas"
+          style="transform: translate3d(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 10px), 0) rotate(calc(var(--mx, 0) * 2deg))">
+          <img src="assets/java_AM_no_sides.png" alt="" width="640" height="661" class="jd-duke-body jd-rise block w-full" style="--i: 2" fetchpriority="high" />
           <span class="jd-leaves absolute inset-0">
             <img src="assets/java_AM_no_sides.png" alt="" width="640" height="661" class="jd-duke-leaves block w-full" />
           </span>
@@ -128,8 +139,8 @@
       </div>
       <ol class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-(--jd-line) bg-(--jd-line) sm:grid-cols-2 lg:grid-cols-4">
         @for (t of topics; track t.title; let i = $index) {
-          <li class="bg-(--jd-card) p-6">
-            <span class="text-sm tabular-nums text-(--jd-muted)">0{{ i + 1 }}</span>
+          <li class="jd-item group bg-(--jd-card) p-6 transition-colors duration-150 hover:bg-(--jd-raised)" [style.--i]="i">
+            <span class="text-sm tabular-nums text-(--jd-muted) transition-colors duration-150 group-hover:text-(--jd-accent)">0{{ i + 1 }}</span>
             <h3 class="jd-display mt-8 text-xl font-medium">{{ t.title }}</h3>
             <p class="mt-2 text-sm leading-6 text-(--jd-text-2)">{{ t.text }}</p>
           </li>
@@ -151,8 +162,8 @@
         </p>
       </div>
       <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        @for (t of topics; track t.title) {
-          <li class="flex items-center gap-4 rounded-2xl border border-dashed border-(--jd-text)/15 p-5">
+        @for (t of topics; track t.title; let i = $index) {
+          <li class="jd-item flex items-center gap-4 rounded-2xl border border-dashed border-(--jd-text)/15 p-5 transition-colors duration-150 hover:border-(--jd-accent)/60" [style.--i]="i">
             <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-(--jd-raised) text-(--jd-muted)" aria-hidden="true">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M20 21a8 8 0 0 0-16 0" /></svg>
             </span>
@@ -324,7 +335,7 @@
   </section>
 
   <footer class="border-t border-(--jd-line) px-4 py-8 text-center text-sm text-(--jd-muted)">
-    Organização: <a routerLink="/" class="jd-focus rounded text-(--jd-text-2) hover:text-(--jd-text)">Java Amazonas</a>
+    Organização: <a routerLink="/" class="jd-focus rounded text-(--jd-text-2) underline underline-offset-4 hover:text-(--jd-text)">Java Amazonas</a>
     · Venturus Centro de Inovação Tecnológica, Rua Pará, 500, Manaus/AM
   </footer>
 
